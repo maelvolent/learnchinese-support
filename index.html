@@ -1,20 +1,713 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LearnChinese — Support</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnChinese: HSK Vocabulary — Master Mandarin with spaced repetition</title>
+<meta name="description" content="Learn HSK1 and HSK2 Chinese vocabulary with spaced repetition, stroke-order practice, six quiz types, flashcards, and reading. Fully offline, no account required. Free, with a one-time $6.99 Premium unlock.">
+<meta name="theme-color" content="#F7F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16161A" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="LearnChinese: HSK Vocabulary">
+<meta property="og:description" content="Master Mandarin with spaced repetition. HSK1 & HSK2 vocabulary, stroke-order practice, six quiz types, flashcards, and reading — fully offline.">
+<meta property="og:image" content="assets/icon.png">
+
 <style>
-  :root{color-scheme:light dark}
-  body{font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;max-width:640px;margin:3rem auto;padding:0 1.2rem;line-height:1.6}
-  h1{font-size:1.7rem;margin-bottom:.2rem}.sub{color:#8a8a8e;margin-top:0}
-  a{color:#0a7c5a}h2{margin-top:2rem;font-size:1.15rem}
-  footer{margin-top:3rem;color:#8a8a8e;font-size:.85rem}
-</style></head>
+/* ============================================================
+   LearnChinese — Direction A: "Ink & Parchment"
+   Editorial / calligraphy. System fonts only. All CSS inline.
+   No external CSS, no web fonts, no CDN, no frameworks.
+   ============================================================ */
+
+:root {
+  --parchment:        #F7F2E8;
+  --parchment-deep:   #F0E8D9;
+  --parchment-warm:   #F5EDE0;
+  --vermillion:       #D6382D;
+  --vermillion-dark:  #C71F1A;
+  --vermillion-grad1: #D92E26;
+  --vermillion-grad2: #C71F1A;
+  --jade:             #2E8C57;
+  --gold:             #D9A621;
+
+  --ink:              #26262E;
+  --ink-2:            #6B6B70;
+  --hairline:         rgba(38, 38, 46, .10);
+  --hairline-strong:  rgba(38, 38, 46, .16);
+
+  --card:             #FFFFFF;
+  --card-2:           #FCFAF4;
+
+  --shadow-sm: 0 1px 2px rgba(120, 72, 40, .06), 0 2px 8px rgba(120, 72, 40, .05);
+  --shadow-md: 0 4px 14px rgba(120, 72, 40, .08), 0 12px 34px rgba(120, 72, 40, .07);
+  --shadow-lg: 0 10px 30px rgba(120, 72, 40, .10), 0 30px 70px rgba(120, 72, 40, .09);
+
+  --radius:    18px;
+  --radius-lg: 24px;
+  --radius-sm: 12px;
+
+  --maxw: 1180px;
+  --gutter: clamp(20px, 5vw, 56px);
+
+  --serif-cjk: "Songti SC", "STSong", "SimSun", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --parchment:       #16161A;
+    --parchment-deep:  #121216;
+    --parchment-warm:  #1B1B20;
+    --ink:             #F2EEE4;
+    --ink-2:           #A6A29A;
+    --hairline:        rgba(242, 238, 228, .12);
+    --hairline-strong: rgba(242, 238, 228, .18);
+    --card:            #1E1E24;
+    --card-2:          #22222A;
+    --vermillion:      #E8584D;
+    --vermillion-dark: #D6382D;
+    --jade:            #4FB37C;
+    --gold:            #E4B945;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+    --shadow-md: 0 6px 20px rgba(0,0,0,.45);
+    --shadow-lg: 0 16px 50px rgba(0,0,0,.55);
+  }
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--parchment);
+  background-image:
+    radial-gradient(120% 80% at 88% -6%, var(--parchment-warm) 0%, rgba(247,242,232,0) 55%),
+    linear-gradient(168deg, var(--parchment) 0%, var(--parchment-deep) 100%);
+  background-attachment: fixed;
+  line-height: 1.6;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+a { color: var(--vermillion-dark); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { display: block; max-width: 100%; }
+
+a:focus-visible, button:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--vermillion);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
+
+.skip-link {
+  position: absolute; left: 12px; top: -60px;
+  background: var(--ink); color: var(--parchment);
+  padding: 10px 16px; border-radius: 10px; z-index: 200;
+  transition: top .18s ease; font-weight: 600;
+}
+.skip-link:focus { top: 12px; text-decoration: none; }
+
+.kicker {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: .74rem; font-weight: 700; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--ink-2);
+}
+.kicker::before { content: ""; width: 26px; height: 1.5px; background: var(--vermillion); display: inline-block; }
+
+/* Seal stamp motif */
+.seal {
+  display: inline-grid; place-items: center;
+  width: 46px; height: 46px; border-radius: 9px;
+  background: linear-gradient(150deg, var(--vermillion-grad1), var(--vermillion-grad2));
+  color: #fff; font-family: var(--serif-cjk); font-size: 26px; line-height: 1;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.30), var(--shadow-sm); flex: none;
+}
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: color-mix(in srgb, var(--parchment) 82%, transparent);
+  -webkit-backdrop-filter: saturate(150%) blur(14px);
+  backdrop-filter: saturate(150%) blur(14px);
+  border-bottom: 1px solid var(--hairline);
+}
+.nav { display: flex; align-items: center; gap: 18px; height: 66px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 700; letter-spacing: -.01em; font-size: 1.06rem; margin-right: auto; }
+.brand:hover { text-decoration: none; }
+.brand-icon { width: 34px; height: 34px; border-radius: 9px; box-shadow: var(--shadow-sm); flex: none; }
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-links a { color: var(--ink-2); font-weight: 550; font-size: .95rem; padding: 8px 12px; border-radius: 9px; }
+.nav-links a:hover { color: var(--ink); background: var(--hairline); text-decoration: none; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  font-family: inherit; font-weight: 650; font-size: 1rem;
+  border: none; cursor: pointer; border-radius: 13px; padding: 13px 22px; line-height: 1.1;
+  transition: transform .16s ease, box-shadow .2s ease, background .2s ease; text-align: center;
+}
+.btn:hover { text-decoration: none; }
+.btn-primary { background: linear-gradient(160deg, var(--vermillion-grad1), var(--vermillion-grad2)); color: #fff; box-shadow: 0 6px 18px rgba(214,56,45,.30); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(214,56,45,.38); }
+.btn-ghost { background: var(--card); color: var(--ink); box-shadow: var(--shadow-sm); border: 1px solid var(--hairline); }
+.btn-ghost:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.nav-cta { padding: 9px 16px; font-size: .92rem; }
+.menu-toggle { display: none; }
+
+@media (max-width: 780px) {
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .menu-toggle { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 11px; background: var(--card); border: 1px solid var(--hairline); box-shadow: var(--shadow-sm); cursor: pointer; color: var(--ink); }
+  .menu-toggle svg { width: 20px; height: 20px; }
+  .mobile-menu { display: none; flex-direction: column; gap: 2px; padding: 10px var(--gutter) 18px; border-bottom: 1px solid var(--hairline); background: var(--parchment); }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: var(--ink); font-weight: 550; padding: 12px 6px; border-bottom: 1px solid var(--hairline); }
+  .mobile-menu a:last-of-type { border-bottom: none; }
+  .mobile-menu .btn { margin-top: 12px; }
+}
+@media (min-width: 781px) { .mobile-menu { display: none !important; } }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; padding-top: clamp(56px, 9vw, 110px); padding-bottom: clamp(48px, 8vw, 96px); }
+.hero-watermark { position: absolute; pointer-events: none; user-select: none; font-family: var(--serif-cjk); font-size: clamp(360px, 56vw, 940px); line-height: .8; font-weight: 400; color: var(--ink); opacity: .035; right: -.12em; top: 50%; transform: translateY(-52%); z-index: 0; }
+@media (prefers-color-scheme: dark) { .hero-watermark { opacity: .05; color: var(--vermillion); } }
+.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 44px; } }
+.hero-copy { max-width: 580px; }
+.hero h1 { font-size: clamp(2.5rem, 6.2vw, 4.3rem); line-height: 1.02; letter-spacing: -.025em; font-weight: 700; margin: 22px 0 0; }
+.hero h1 .cjk { font-family: var(--serif-cjk); font-weight: 400; color: var(--vermillion); letter-spacing: 0; }
+.hero-lead { font-size: clamp(1.08rem, 1.6vw, 1.28rem); color: var(--ink-2); margin-top: 22px; max-width: 30em; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 32px; }
+.hero-sub { margin-top: 18px; font-size: .92rem; color: var(--ink-2); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.hero-sub .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--hairline-strong); }
+
+.appstore-badge { display: inline-flex; align-items: center; gap: 12px; background: var(--ink); color: #fff; padding: 11px 20px 11px 18px; border-radius: 14px; box-shadow: var(--shadow-md); transition: transform .16s ease, box-shadow .2s ease; }
+.appstore-badge:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); text-decoration: none; }
+.appstore-badge svg { width: 26px; height: 26px; flex: none; }
+.appstore-badge .b-top { font-size: .68rem; opacity: .82; display: block; line-height: 1.2; letter-spacing: .01em; }
+.appstore-badge .b-big { font-size: 1.16rem; font-weight: 600; display: block; line-height: 1.15; letter-spacing: -.01em; }
+@media (prefers-color-scheme: dark) { .appstore-badge { background: #F2EEE4; color: #16161A; } }
+
+.hero-device { position: relative; justify-self: center; }
+.phone-frame { position: relative; width: clamp(230px, 30vw, 300px); border-radius: 38px; background: var(--ink); padding: 9px; box-shadow: var(--shadow-lg); transform: rotate(1.4deg); }
+@media (prefers-color-scheme: dark) { .phone-frame { background: #050507; box-shadow: 0 30px 80px rgba(0,0,0,.7); } }
+.phone-frame img { width: 100%; border-radius: 30px; display: block; }
+.hero-device .seal-float { position: absolute; z-index: 2; bottom: 26px; left: -22px; width: 78px; height: 78px; border-radius: 16px; font-size: 42px; background: linear-gradient(150deg, var(--vermillion-grad1), var(--vermillion-grad2)); display: grid; place-items: center; color: #fff; font-family: var(--serif-cjk); box-shadow: inset 0 0 0 3px rgba(255,255,255,.32), var(--shadow-lg); transform: rotate(-6deg); }
+
+/* Floating live-app stat chips over the hero device */
+.hero-chip { position: absolute; z-index: 3; display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--hairline); border-radius: 14px; padding: 9px 13px; box-shadow: var(--shadow-lg); }
+.hero-chip .ic { width: 30px; height: 30px; border-radius: 9px; flex: none; display: grid; place-items: center; }
+.hero-chip .ic svg { width: 17px; height: 17px; }
+.hero-chip .ct strong { display: block; font-size: 1rem; line-height: 1.05; letter-spacing: -.01em; }
+.hero-chip .ct span { font-size: .75rem; color: var(--ink-2); }
+.hero-chip.c-streak { top: 20px; right: -18px; transform: rotate(3deg); }
+.hero-chip.c-streak .ic { background: color-mix(in srgb, var(--gold) 18%, var(--card)); color: #9a7414; }
+.hero-chip.c-due { bottom: 96px; right: -26px; transform: rotate(-2.5deg); }
+.hero-chip.c-due .ic { background: color-mix(in srgb, var(--jade) 16%, var(--card)); color: var(--jade); }
+@media (prefers-color-scheme: dark) { .hero-chip.c-streak .ic { color: var(--gold); } }
+@media (max-width: 560px) { .hero-chip { display: none; } }
+
+.stat-strip { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: clamp(40px, 6vw, 72px); background: var(--hairline); border: 1px solid var(--hairline); border-radius: var(--radius); overflow: hidden; }
+.stat-strip .cell { background: var(--card); padding: 22px 20px; }
+.stat-strip .num { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+.stat-strip .num .accent { color: var(--vermillion); }
+.stat-strip .lbl { font-size: .82rem; color: var(--ink-2); margin-top: 7px; }
+@media (max-width: 680px) { .stat-strip { grid-template-columns: 1fr 1fr; } }
+
+/* Sections */
+section { position: relative; }
+.section-pad { padding-block: clamp(64px, 10vw, 130px); }
+.section-head { max-width: 60ch; }
+.section-head h2 { font-size: clamp(1.85rem, 4vw, 2.9rem); line-height: 1.08; letter-spacing: -.022em; font-weight: 700; margin-top: 16px; }
+.section-head h2 .cjk { font-family: var(--serif-cjk); font-weight: 400; color: var(--vermillion); }
+.section-head p { color: var(--ink-2); font-size: 1.1rem; margin-top: 14px; max-width: 52ch; }
+
+/* Features */
+.features-grid { margin-top: clamp(36px, 5vw, 56px); display: grid; gap: 1px; grid-template-columns: repeat(3, 1fr); background: var(--hairline); border: 1px solid var(--hairline); border-radius: var(--radius-lg); overflow: hidden; }
+@media (max-width: 880px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .features-grid { grid-template-columns: 1fr; } }
+.feature { background: var(--card); padding: clamp(26px, 3vw, 38px) clamp(22px, 2.6vw, 32px); position: relative; }
+.feature .ficon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 18px; background: color-mix(in srgb, var(--vermillion) 12%, var(--card)); color: var(--vermillion); }
+.feature.jade .ficon { background: color-mix(in srgb, var(--jade) 14%, var(--card)); color: var(--jade); }
+.feature.gold .ficon { background: color-mix(in srgb, var(--gold) 18%, var(--card)); color: #9a7414; }
+@media (prefers-color-scheme: dark) { .feature.gold .ficon { color: var(--gold); } }
+.feature .ficon svg { width: 24px; height: 24px; }
+.feature h3 { font-size: 1.15rem; letter-spacing: -.01em; margin-bottom: 8px; }
+.feature p { color: var(--ink-2); font-size: .98rem; }
+
+/* Gallery */
+.gallery-rail { margin-top: clamp(34px, 5vw, 54px); display: flex; gap: clamp(18px, 2.4vw, 30px); overflow-x: auto; overflow-y: hidden; padding: 8px 4px 28px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: var(--hairline-strong) transparent; }
+.gallery-rail::-webkit-scrollbar { height: 8px; }
+.gallery-rail::-webkit-scrollbar-thumb { background: var(--hairline-strong); border-radius: 99px; }
+.gallery-rail::-webkit-scrollbar-track { background: transparent; }
+.plate { flex: none; width: clamp(220px, 26vw, 256px); scroll-snap-align: center; }
+.plate-frame { border-radius: 28px; background: var(--ink); padding: 7px; box-shadow: var(--shadow-md); transition: transform .2s ease, box-shadow .2s ease; }
+@media (prefers-color-scheme: dark) { .plate-frame { background: #050507; } }
+.plate:hover .plate-frame { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.plate-frame img { width: 100%; border-radius: 22px; display: block; aspect-ratio: 1320 / 2868; object-fit: cover; object-position: top center; }
+.plate-cap { margin-top: 16px; display: flex; align-items: baseline; gap: 10px; }
+.plate-cap .pl-no { font-family: var(--serif-cjk); color: var(--vermillion); font-size: 1rem; line-height: 1; flex: none; }
+.plate-cap .pl-txt strong { display: block; font-size: .98rem; letter-spacing: -.01em; }
+.plate-cap .pl-txt span { font-size: .85rem; color: var(--ink-2); }
+.gallery-hint { font-size: .85rem; color: var(--ink-2); margin-top: 6px; display: inline-flex; align-items: center; gap: 8px; }
+.gallery-hint svg { width: 16px; height: 16px; }
+
+/* SRS */
+.srs { background: var(--card-2); border-block: 1px solid var(--hairline); }
+@media (prefers-color-scheme: dark) { .srs { background: var(--parchment-warm); } }
+.srs-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(36px, 5vw, 72px); align-items: center; margin-top: clamp(34px, 4vw, 50px); }
+@media (max-width: 900px) { .srs-grid { grid-template-columns: 1fr; gap: 40px; } }
+.srs-steps { display: grid; gap: 18px; }
+.srs-step { display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: start; }
+.srs-step .n { width: 44px; height: 44px; border-radius: 12px; flex: none; display: grid; place-items: center; background: var(--card); border: 1px solid var(--hairline); font-family: var(--serif-cjk); color: var(--vermillion); font-size: 1.2rem; box-shadow: var(--shadow-sm); }
+.srs-step h3 { font-size: 1.06rem; letter-spacing: -.01em; }
+.srs-step p { color: var(--ink-2); font-size: .98rem; margin-top: 4px; }
+.srs-diagram { background: var(--card); border: 1px solid var(--hairline); border-radius: var(--radius-lg); padding: clamp(24px, 3vw, 36px); box-shadow: var(--shadow-md); }
+.srs-diagram .dia-head { font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); font-weight: 700; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; }
+.srs-diagram .dia-word { font-family: var(--serif-cjk); font-size: 1.5rem; color: var(--ink); }
+.timeline { position: relative; padding-left: 4px; }
+.timeline::before { content: ""; position: absolute; left: 9px; top: 8px; bottom: 8px; width: 2px; background: var(--hairline-strong); }
+.tl-row { position: relative; display: grid; grid-template-columns: 26px 1fr auto; gap: 14px; align-items: center; padding: 11px 0; }
+.tl-row .pin { width: 20px; height: 20px; border-radius: 50%; z-index: 1; background: var(--card); border: 2px solid var(--vermillion); }
+.tl-row.good .pin { border-color: var(--jade); background: var(--jade); }
+.tl-row.miss .pin { border-color: var(--vermillion); background: var(--vermillion); }
+.tl-row .when { font-weight: 600; font-size: .96rem; }
+.tl-row .what { color: var(--ink-2); font-size: .9rem; }
+.tl-row .tag { font-size: .72rem; font-weight: 700; letter-spacing: .04em; padding: 4px 9px; border-radius: 99px; white-space: nowrap; }
+.tag.t-good { color: #1F7A48; background: color-mix(in srgb, var(--jade) 14%, transparent); }
+.tag.t-miss { color: var(--vermillion-dark); background: color-mix(in srgb, var(--vermillion) 14%, transparent); }
+@media (prefers-color-scheme: dark) { .tag.t-good { color: var(--jade); } }
+
+/* iPad */
+.ipad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; margin-top: clamp(34px, 4vw, 48px); }
+.ipad-shot { border-radius: 22px; padding: 10px; background: var(--ink); box-shadow: var(--shadow-lg); }
+@media (prefers-color-scheme: dark) { .ipad-shot { background: #050507; } }
+.ipad-shot img { border-radius: 13px; width: 100%; }
+.ipad-copy h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -.02em; }
+.ipad-copy p { color: var(--ink-2); margin-top: 14px; }
+@media (max-width: 820px) { .ipad-grid { grid-template-columns: 1fr; } .ipad-copy { order: -1; } }
+
+/* Premium */
+.premium-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 64px); align-items: center; margin-top: clamp(34px, 4vw, 52px); }
+@media (max-width: 900px) { .premium-grid { grid-template-columns: 1fr; } }
+.price-card { position: relative; overflow: hidden; background: var(--ink); color: #fff; border-radius: var(--radius-lg); padding: clamp(30px, 4vw, 44px); box-shadow: var(--shadow-lg); }
+@media (prefers-color-scheme: dark) { .price-card { background: #0E0E12; border: 1px solid rgba(242,238,228,.10); } }
+.price-card .pc-wm { position: absolute; right: -.18em; bottom: -.34em; font-family: var(--serif-cjk); font-size: 16rem; line-height: .8; color: #fff; opacity: .055; pointer-events: none; user-select: none; }
+.price-card .pc-tag { display: inline-flex; align-items: center; gap: 8px; font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); position: relative; z-index: 1; }
+.price-card .pc-price { margin-top: 18px; display: flex; align-items: baseline; gap: 12px; position: relative; z-index: 1; }
+.price-card .pc-price .amt { font-size: clamp(2.6rem, 7vw, 3.5rem); font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+.price-card .pc-price .per { color: rgba(255,255,255,.66); font-size: .98rem; }
+.price-card .pc-note { color: rgba(255,255,255,.72); margin-top: 14px; font-size: .98rem; position: relative; z-index: 1; }
+.price-card .btn { margin-top: 26px; width: 100%; position: relative; z-index: 1; }
+.unlock-list { list-style: none; display: grid; gap: 4px; }
+.unlock-list li { display: grid; grid-template-columns: 28px 1fr; gap: 14px; align-items: start; padding: 15px 4px; border-bottom: 1px solid var(--hairline); }
+.unlock-list li:last-child { border-bottom: none; }
+.unlock-list .ck { width: 26px; height: 26px; border-radius: 8px; flex: none; display: grid; place-items: center; background: color-mix(in srgb, var(--jade) 14%, var(--card)); color: var(--jade); }
+.unlock-list .ck svg { width: 15px; height: 15px; }
+.unlock-list strong { font-weight: 600; }
+.unlock-list span { display: block; color: var(--ink-2); font-size: .92rem; margin-top: 2px; }
+
+/* Contact */
+.contact { position: relative; overflow: hidden; background: radial-gradient(130% 120% at 12% 0%, color-mix(in srgb, var(--vermillion) 7%, var(--card)) 0%, var(--card) 60%); border: 1px solid var(--hairline); border-radius: var(--radius-lg); padding: clamp(36px, 5vw, 60px); box-shadow: var(--shadow-md); display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; }
+@media (max-width: 760px) { .contact { grid-template-columns: 1fr; text-align: left; } }
+.contact .c-wm { position: absolute; right: 4%; top: 50%; transform: translateY(-50%); font-family: var(--serif-cjk); font-size: clamp(120px, 18vw, 230px); color: var(--vermillion); opacity: .06; pointer-events: none; user-select: none; line-height: 1; }
+.contact h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); letter-spacing: -.02em; position: relative; z-index: 1; }
+.contact p { color: var(--ink-2); margin-top: 10px; max-width: 46ch; position: relative; z-index: 1; }
+.contact .c-actions { position: relative; z-index: 1; display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* Closing CTA band */
+.cta-band { position: relative; overflow: hidden; margin-top: clamp(64px, 9vw, 120px); background: linear-gradient(150deg, var(--vermillion-grad1), var(--vermillion-grad2)); color: #fff; }
+.cta-band .cta-wm { position: absolute; right: -.06em; top: 50%; transform: translateY(-50%); font-family: var(--serif-cjk); font-size: clamp(220px, 30vw, 420px); line-height: .8; color: #fff; opacity: .09; pointer-events: none; user-select: none; }
+.cta-inner { position: relative; z-index: 1; text-align: center; padding-block: clamp(56px, 8vw, 96px); display: grid; justify-items: center; gap: 14px; }
+.cta-inner h2 { font-size: clamp(1.9rem, 4.4vw, 3rem); letter-spacing: -.025em; line-height: 1.05; }
+.cta-inner p { color: rgba(255,255,255,.88); font-size: 1.12rem; max-width: 36ch; }
+.cta-inner .appstore-badge { background: #fff; color: var(--ink); margin-top: 12px; }
+.cta-inner .appstore-badge:hover { background: #fff; }
+.cta-inner .cta-sub { color: rgba(255,255,255,.82); font-size: .9rem; display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: center; }
+@media (prefers-color-scheme: dark) { .cta-inner .appstore-badge { background: #F2EEE4; color: #16161A; } }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--hairline); padding-block: clamp(40px, 6vw, 64px); margin-top: clamp(56px, 8vw, 110px); }
+.footer-top { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 36px 28px; }
+@media (max-width: 720px) { .footer-top { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
+.footer-brand .brand { margin-bottom: 14px; }
+.footer-brand p { color: var(--ink-2); font-size: .95rem; max-width: 36ch; }
+.footer-col h4 { font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); font-weight: 700; margin-bottom: 14px; }
+.footer-col a, .footer-col span { display: block; color: var(--ink-2); padding: 6px 0; font-size: .96rem; }
+.footer-col a:hover { color: var(--ink); }
+.footer-bottom { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; justify-content: space-between; margin-top: clamp(34px, 5vw, 52px); padding-top: 26px; border-top: 1px solid var(--hairline); color: var(--ink-2); font-size: .9rem; }
+.footer-bottom .fb-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.footer-bottom a { color: var(--ink-2); }
+.footer-bottom a:hover { color: var(--ink); }
+.disclaimer { font-size: .82rem; color: var(--ink-2); opacity: .85; margin-top: 14px; max-width: 70ch; }
+</style>
+</head>
+
 <body>
-<h1>LearnChinese</h1>
-<p class="sub">Master HSK Chinese vocabulary with spaced repetition.</p>
-<p>Learn HSK1 &amp; HSK2 characters with stroke-order practice, six quiz types, flashcards, reading passages, and progress tracking — all offline, no account required.</p>
-<h2>Support</h2>
-<p>Questions, bugs, or feedback? Email <a href="mailto:theerat@gmail.com">theerat@gmail.com</a> and we'll get back to you.</p>
-<h2>Legal</h2>
-<p><a href="PrivacyPolicy.html">Privacy Policy</a></p>
-<footer>© 2026 trvrse</footer>
-</body></html>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="LearnChinese — home">
+      <img class="brand-icon" src="assets/icon.png" alt="LearnChinese app icon: a white 学 character on a vermillion square" width="34" height="34">
+      <span>LearnChinese</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#screens">Screenshots</a>
+      <a href="#srs">Spaced repetition</a>
+      <a href="#premium">Premium</a>
+      <a href="#support">Support</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="https://apps.apple.com/app/id6760630128">Download</a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#features">Features</a>
+    <a href="#screens">Screenshots</a>
+    <a href="#srs">Spaced repetition</a>
+    <a href="#premium">Premium</a>
+    <a href="#support">Support</a>
+    <a class="btn btn-primary" href="https://apps.apple.com/app/id6760630128">Download on the App Store</a>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <span class="hero-watermark" aria-hidden="true">学</span>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="kicker">HSK1 &amp; HSK2 · iPhone &amp; iPad</span>
+        <h1 id="hero-title">Master Mandarin with spaced repetition.</h1>
+        <p class="hero-lead">
+          Learn HSK1 and HSK2 vocabulary the way memory actually works — words you
+          struggle with come back sooner, words you know space out further. Stroke-order
+          practice, six quiz types, flashcards, and reading. Fully offline, no account.
+        </p>
+        <div class="hero-actions">
+          <a class="appstore-badge" href="https://apps.apple.com/app/id6760630128" aria-label="Download LearnChinese on the App Store">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.36 1.43c.05 1.06-.34 2.1-1.04 2.86-.71.78-1.84 1.38-2.94 1.29-.07-1.04.36-2.1 1.05-2.85.7-.77 1.93-1.34 2.93-1.3zM20.5 17.1c-.5 1.16-.74 1.68-1.39 2.7-.9 1.43-2.17 3.2-3.74 3.22-1.4.01-1.76-.91-3.66-.9-1.9.01-2.29.91-3.69.9-1.57-.02-2.77-1.62-3.67-3.04C1.83 16.06 1.57 11.3 3.13 8.78c.99-1.62 2.55-2.57 4.02-2.57 1.5 0 2.44.92 3.68.92 1.2 0 1.93-.92 3.67-.92 1.3 0 2.68.71 3.66 1.94-3.22 1.76-2.7 6.37.34 7.95z"/></svg>
+            <span><span class="b-top">Download on the</span><span class="b-big">App Store</span></span>
+          </a>
+          <a class="btn btn-ghost" href="#srs">See how it works</a>
+        </div>
+        <p class="hero-sub">
+          <span>Free</span><span class="dot" aria-hidden="true"></span>
+          <span>iPhone &amp; iPad</span><span class="dot" aria-hidden="true"></span>
+          <span>One-time $6.99 Premium</span><span class="dot" aria-hidden="true"></span>
+          <span>Works offline</span>
+        </p>
+      </div>
+
+      <div class="hero-device">
+        <div class="phone-frame">
+          <img src="assets/screenshots/home.png" alt="LearnChinese home screen showing a 12-day streak, daily challenge, level progress, and a Word of the Day card for 爸 (bàba)." width="300" height="651" fetchpriority="high">
+        </div>
+        <span class="seal-float" aria-hidden="true">学</span>
+        <div class="hero-chip c-streak" aria-hidden="true">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2c.5 3-1.5 4.2-2.8 5.7C9 9 8 10.3 8 12.3a4 4 0 0 0 8 .2c0-1-.3-1.7-.6-2.3 1.4.8 2.6 2.3 2.6 4.5a6 6 0 0 1-12 0c0-3.6 2.5-5.4 4-7.2C11.2 6 12.8 4.2 13 2z"/></svg></span>
+          <span class="ct"><strong>12-day</strong><span>study streak</span></span>
+        </div>
+        <div class="hero-chip c-due" aria-hidden="true">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <span class="ct"><strong>4 words</strong><span>due to review</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="stat-strip" role="list" aria-label="At a glance">
+        <div class="cell" role="listitem"><div class="num"><span class="accent">300</span></div><div class="lbl">HSK1 + HSK2 words</div></div>
+        <div class="cell" role="listitem"><div class="num">10</div><div class="lbl">Themed units</div></div>
+        <div class="cell" role="listitem"><div class="num">6</div><div class="lbl">Quiz types</div></div>
+        <div class="cell" role="listitem"><div class="num">28</div><div class="lbl">Achievements to earn</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section-pad" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Everything in one app</span>
+        <h2 id="features-title">A complete practice routine, <span class="cjk">学</span> not just a word list.</h2>
+        <p>Eleven study modes built around how Mandarin is actually learned — recall, recognition, sound, and the brushstroke.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature">
+          <div class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 8v4l3 2"/></svg></div>
+          <h3>SM-2 spaced repetition</h3>
+          <p>The core engine schedules every word individually. Miss one and it returns within minutes; nail it and the interval grows to days, then weeks.</p>
+        </article>
+
+        <article class="feature jade">
+          <div class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="M5 9c3 0 5 1.5 7 3 2-1.5 4-3 7-3"/><path d="M5 14c3 0 5 1.5 7 3 2-1.5 4-3 7-3"/></svg></div>
+          <h3>150+ HSK1 words, 10 units</h3>
+          <p>Greetings, Numbers, Family, Food, Time, Places, Daily Activities, Adjectives, Verbs, and Question Words. Premium adds 150 more HSK2 words.</p>
+        </article>
+
+        <article class="feature gold">
+          <div class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12h18M12 3v18" stroke-opacity=".4"/><path d="M8.5 8.5c2 .5 4 2.5 6.5 6.5"/></svg></div>
+          <h3>Stroke-order practice</h3>
+          <p>Three stages — watch, trace, then freehand — with accuracy feedback drawn on a traditional 米字格 grid so you write characters correctly from the start.</p>
+        </article>
+
+        <article class="feature">
+          <div class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
+          <h3>Six quiz types</h3>
+          <p>Character to Pinyin, Pinyin to Character, Character to Meaning, Listening, Sentence completion, and a Drawing test — so recall is tested from every angle.</p>
+        </article>
+
+        <article class="feature jade">
+          <div class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="7" cy="10" r="1.4" fill="currentColor" stroke="none"/><circle cx="17" cy="9" r="1.4" fill="currentColor" stroke="none"/><circle cx="14" cy="16" r="1.4" fill="currentColor" stroke="none"/><path d="M8.4 10.6l4.4 4.6M16.2 9.6 14.4 15"/></svg></div>
+          <h3>Modes for every mood</h3>
+          <p>Flashcards, speed drills, a matching game, sentence building, tone practice, tap-to-define reading passages, and an interactive word-connection map.</p>
+        </article>
+
+        <article class="feature gold">
+          <div class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5 5.5.6-4.1 3.7 1.2 5.4L12 15.9 6.9 17.7l1.2-5.4L4 8.6 9.5 8z"/></svg></div>
+          <h3>Streaks, XP &amp; achievements</h3>
+          <p>Daily streaks, experience points, daily challenges, level-ups, 28 achievements, and a progress dashboard with charts to keep momentum honest.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens" class="section-pad" aria-labelledby="screens-title" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Plate by plate</span>
+        <h2 id="screens-title">Built to feel calm, <span class="cjk">不</span> never cluttered.</h2>
+        <p>A warm, parchment-toned interface that stays out of the way. Every screen below is from the real app.</p>
+      </div>
+
+      <div class="gallery-rail" role="list" aria-label="App screenshots">
+        <figure class="plate" role="listitem">
+          <div class="plate-frame"><img src="assets/screenshots/home.png" alt="Home dashboard with a study streak, daily challenge, XP level bar, and the Word of the Day." loading="lazy" width="256" height="556"></div>
+          <figcaption class="plate-cap"><span class="pl-no" aria-hidden="true">一</span><span class="pl-txt"><strong>Home</strong><span>Streak, XP &amp; word of the day</span></span></figcaption>
+        </figure>
+        <figure class="plate" role="listitem">
+          <div class="plate-frame"><img src="assets/screenshots/learn.png" alt="Learn-a-word screen showing a Chinese character with its pinyin and English meaning." loading="lazy" width="256" height="556"></div>
+          <figcaption class="plate-cap"><span class="pl-no" aria-hidden="true">二</span><span class="pl-txt"><strong>Learn</strong><span>Character, pinyin &amp; meaning</span></span></figcaption>
+        </figure>
+        <figure class="plate" role="listitem">
+          <div class="plate-frame"><img src="assets/screenshots/quiz.png" alt="Quiz menu listing the six quiz types with twelve words due for review." loading="lazy" width="256" height="556"></div>
+          <figcaption class="plate-cap"><span class="pl-no" aria-hidden="true">三</span><span class="pl-txt"><strong>Quiz</strong><span>Six ways to test recall</span></span></figcaption>
+        </figure>
+        <figure class="plate" role="listitem">
+          <div class="plate-frame"><img src="assets/screenshots/writing.png" alt="Stroke-order practice: tracing the character 她 on a 米字格 grid, stroke one of six." loading="lazy" width="256" height="556"></div>
+          <figcaption class="plate-cap"><span class="pl-no" aria-hidden="true">四</span><span class="pl-txt"><strong>Writing</strong><span>Trace strokes on the 米字格 grid</span></span></figcaption>
+        </figure>
+        <figure class="plate" role="listitem">
+          <div class="plate-frame"><img src="assets/screenshots/flashcards.png" alt="Flashcards screen with a due, weak, and strong breakdown of saved words." loading="lazy" width="256" height="556"></div>
+          <figcaption class="plate-cap"><span class="pl-no" aria-hidden="true">五</span><span class="pl-txt"><strong>Flashcards</strong><span>Due, weak &amp; strong at a glance</span></span></figcaption>
+        </figure>
+        <figure class="plate" role="listitem">
+          <div class="plate-frame"><img src="assets/screenshots/wordmap.png" alt="Word-connection map linking related vocabulary into a visual network." loading="lazy" width="256" height="556"></div>
+          <figcaption class="plate-cap"><span class="pl-no" aria-hidden="true">六</span><span class="pl-txt"><strong>Word map</strong><span>See how words connect</span></span></figcaption>
+        </figure>
+        <figure class="plate" role="listitem">
+          <div class="plate-frame"><img src="assets/screenshots/progress.png" alt="Progress dashboard with study statistics and charts of words learned over time." loading="lazy" width="256" height="556"></div>
+          <figcaption class="plate-cap"><span class="pl-no" aria-hidden="true">七</span><span class="pl-txt"><strong>Progress</strong><span>Stats &amp; charts that add up</span></span></figcaption>
+        </figure>
+      </div>
+      <p class="gallery-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        Scroll the gallery to see more screens.
+      </p>
+    </div>
+  </section>
+
+  <section id="srs" class="srs" aria-labelledby="srs-title">
+    <div class="wrap section-pad">
+      <div class="section-head">
+        <span class="kicker">How spaced repetition works</span>
+        <h2 id="srs-title">Review at the moment you're about to forget.</h2>
+        <p>LearnChinese uses the SM-2 algorithm. Each word carries its own schedule, tuned by how easily you recall it — so your study time lands where it matters.</p>
+      </div>
+
+      <div class="srs-grid">
+        <div class="srs-steps">
+          <div class="srs-step">
+            <div class="n" aria-hidden="true">一</div>
+            <div><h3>Rate your recall</h3><p>After each card you mark how well you remembered it — from a blank to an instant hit.</p></div>
+          </div>
+          <div class="srs-step">
+            <div class="n" aria-hidden="true">二</div>
+            <div><h3>The interval adapts</h3><p>An easy word's next review is pushed further out. A hard one snaps back soon, before it slips away.</p></div>
+          </div>
+          <div class="srs-step">
+            <div class="n" aria-hidden="true">三</div>
+            <div><h3>Only what's due</h3><p>Each day the app surfaces the words actually ready for review — no busywork re-reading things you already know.</p></div>
+          </div>
+          <div class="srs-step">
+            <div class="n" aria-hidden="true">四</div>
+            <div><h3>It compounds</h3><p>Intervals stretch from minutes to months. A few minutes a day quietly builds long-term memory.</p></div>
+          </div>
+        </div>
+
+        <div class="srs-diagram" aria-label="Example review schedule for the word 好: recalled cleanly on day one, then again after three days; missed on day five so it returns the next day, then spaces out to six days and two weeks.">
+          <div class="dia-head"><span>One word's schedule</span><span class="dia-word" aria-hidden="true">好</span></div>
+          <div class="timeline">
+            <div class="tl-row good"><span class="pin" aria-hidden="true"></span><span><span class="when">Day 1</span><br><span class="what">Learned &amp; recalled cleanly</span></span><span class="tag t-good">+1 day</span></div>
+            <div class="tl-row good"><span class="pin" aria-hidden="true"></span><span><span class="when">Day 2</span><br><span class="what">Still solid</span></span><span class="tag t-good">+3 days</span></div>
+            <div class="tl-row miss"><span class="pin" aria-hidden="true"></span><span><span class="when">Day 5</span><br><span class="what">Hesitated — almost forgot</span></span><span class="tag t-miss">Back tomorrow</span></div>
+            <div class="tl-row good"><span class="pin" aria-hidden="true"></span><span><span class="when">Day 6</span><br><span class="what">Recovered</span></span><span class="tag t-good">+6 days</span></div>
+            <div class="tl-row good"><span class="pin" aria-hidden="true"></span><span><span class="when">Day 12</span><br><span class="what">Effortless</span></span><span class="tag t-good">+2 weeks</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad" aria-labelledby="ipad-title" style="padding-top:0;">
+    <div class="wrap">
+      <div class="ipad-grid">
+        <div class="ipad-shot">
+          <img src="assets/screenshots/ipad-home.png" alt="LearnChinese on iPad showing a wider sidebar-adaptable home layout with the streak, XP, and study activities." loading="lazy" width="600" height="800">
+        </div>
+        <div class="ipad-copy">
+          <span class="kicker">Made for iPad, too</span>
+          <h3 id="ipad-title">The same study flow, with room to breathe.</h3>
+          <p>On iPad, LearnChinese expands into a sidebar layout so your dashboard, study modes, and progress sit side by side — ideal for longer sessions at a desk. One purchase covers iPhone and iPad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="premium" class="section-pad" aria-labelledby="premium-title" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">One-time unlock</span>
+        <h2 id="premium-title">Go further with Premium. <span class="cjk">¥</span> Buy once, keep forever.</h2>
+        <p>No subscription. A single $6.99 purchase removes ads and opens every study mode and the full HSK2 vocabulary.</p>
+      </div>
+
+      <div class="premium-grid">
+        <div class="price-card">
+          <span class="pc-wm" aria-hidden="true">中</span>
+          <span class="pc-tag">Premium · One-time</span>
+          <div class="pc-price"><span class="amt">$6.99</span><span class="per">once — no subscription</span></div>
+          <p class="pc-note">Unlocks on the device you buy it on and restores on your other devices through your Apple&nbsp;ID.</p>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6760630128">Get LearnChinese</a>
+        </div>
+
+        <ul class="unlock-list">
+          <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span><div><strong>The full HSK2 pack</strong><span>150 more words on top of the free HSK1 set, for 300 total.</span></div></li>
+          <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span><div><strong>No ads, anywhere</strong><span>The whole app, banner- and interstitial-free.</span></div></li>
+          <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span><div><strong>Every study mode</strong><span>Speed drills, the matching game, and all quiz types — no daily limit.</span></div></li>
+          <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span><div><strong>Custom words</strong><span>Add your own vocabulary into the same SRS schedule.</span></div></li>
+          <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span><div><strong>Full analytics &amp; export</strong><span>Detailed progress charts plus on-device backup and JSON export.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="support" class="wrap" aria-labelledby="support-title">
+    <div class="contact">
+      <span class="c-wm" aria-hidden="true">你好</span>
+      <div>
+        <h2 id="support-title">Questions, feedback, or a word you'd like added?</h2>
+        <p>LearnChinese is made by one developer who reads every message. Email directly and you'll hear back.</p>
+      </div>
+      <div class="c-actions">
+        <a class="btn btn-primary" href="mailto:support@trvrse.com">Email support@trvrse.com</a>
+        <a class="btn btn-ghost" href="support.html">Support page</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="cta-title">
+    <span class="cta-wm" aria-hidden="true">学</span>
+    <div class="wrap cta-inner">
+      <h2 id="cta-title">Start learning Chinese today.</h2>
+      <p>Free on iPhone and iPad — your first HSK words are a tap away.</p>
+      <a class="appstore-badge" href="https://apps.apple.com/app/id6760630128" aria-label="Download LearnChinese on the App Store">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.36 1.43c.05 1.06-.34 2.1-1.04 2.86-.71.78-1.84 1.38-2.94 1.29-.07-1.04.36-2.1 1.05-2.85.7-.77 1.93-1.34 2.93-1.3zM20.5 17.1c-.5 1.16-.74 1.68-1.39 2.7-.9 1.43-2.17 3.2-3.74 3.22-1.4.01-1.76-.91-3.66-.9-1.9.01-2.29.91-3.69.9-1.57-.02-2.77-1.62-3.67-3.04C1.83 16.06 1.57 11.3 3.13 8.78c.99-1.62 2.55-2.57 4.02-2.57 1.5 0 2.44.92 3.68.92 1.2 0 1.93-.92 3.67-.92 1.3 0 2.68.71 3.66 1.94-3.22 1.76-2.7 6.37.34 7.95z"/></svg>
+        <span><span class="b-top">Download on the</span><span class="b-big">App Store</span></span>
+      </a>
+      <span class="cta-sub"><span>Free</span><span aria-hidden="true">·</span><span>One-time $6.99 Premium</span><span aria-hidden="true">·</span><span>Works offline</span></span>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <img class="brand-icon" src="assets/icon.png" alt="" width="34" height="34" aria-hidden="true">
+          <span>LearnChinese</span>
+        </a>
+        <p>HSK1 &amp; HSK2 Mandarin vocabulary with spaced repetition, stroke-order practice, and reading. Private by design — your learning data stays on your device.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="The app">
+        <h4>The app</h4>
+        <a href="#features">Features</a>
+        <a href="#screens">Screenshots</a>
+        <a href="#srs">Spaced repetition</a>
+        <a href="#premium">Premium</a>
+        <a href="https://apps.apple.com/app/id6760630128">Download on the App Store</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Company">
+        <h4>Company</h4>
+        <a href="support.html">Support</a>
+        <a href="PrivacyPolicy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="mailto:support@trvrse.com">support@trvrse.com</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 trvrse. All rights reserved.</span>
+      <nav class="fb-links" aria-label="Legal">
+        <a href="PrivacyPolicy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+        <a href="mailto:support@trvrse.com">Contact</a>
+      </nav>
+    </div>
+    <p class="disclaimer">Apple, the Apple logo, iPhone, and iPad are trademarks of Apple Inc. App Store is a service mark of Apple Inc. LearnChinese is an independent app and is not affiliated with the HSK exam administrators.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var toggle = document.getElementById('menuToggle');
+  var menu = document.getElementById('mobileMenu');
+  if (!toggle || !menu) return;
+  function close() {
+    menu.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open menu');
+  }
+  toggle.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+</body>
+</html>
